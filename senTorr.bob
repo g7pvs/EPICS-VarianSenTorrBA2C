@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <widget type="label" version="2.0.0">
+    <name>Label</name>
+    <class>TITLE</class>
+    <text>Varian senTorr BA2C</text>
+    <x use_class="true">0</x>
+    <y use_class="true">0</y>
+    <width>240</width>
+    <height>31</height>
+    <font use_class="true">
+      <font name="Header 1" family="Liberation Sans" style="BOLD" size="22.0">
+      </font>
+    </font>
+    <foreground_color use_class="true">
+      <color name="Text" red="0" green="0" blue="0">
+      </color>
+    </foreground_color>
+    <transparent use_class="true">true</transparent>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_1</name>
+    <text>Pressure 1:</text>
+    <x>1</x>
+    <y>80</y>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update</name>
+    <pv_name>pva://senTorr:STS:Pressure1</pv_name>
+    <x>101</x>
+    <y>80</y>
+    <format>2</format>
+    <precision>3</precision>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_1</name>
+    <pv_name>pva://senTorr:STS:CONFIG4</pv_name>
+    <x>300</x>
+    <y>40</y>
+    <width>50</width>
+    <format>4</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_3</name>
+    <text>Pressure2:</text>
+    <y>110</y>
+    <width>110</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_2</name>
+    <pv_name>pva://senTorr:STS:Pressure2</pv_name>
+    <x>101</x>
+    <y>110</y>
+    <format>2</format>
+    <precision>3</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_4</name>
+    <text>Pressure3:</text>
+    <y>140</y>
+    <width>110</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_3</name>
+    <pv_name>pva://senTorr:STS:Pressure3</pv_name>
+    <x>101</x>
+    <y>140</y>
+    <format>2</format>
+    <precision>3</precision>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>pva://senTorr:ACN:SETEMISSIONON</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>pva://senTorr:ACN:SETEMISSIONON</pv_name>
+    <text>Emis ON</text>
+    <x>510</x>
+    <y>80</y>
+    <width>110</width>
+    <height>29</height>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_1</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>pva://senTorr:ACN:SETEMISSIONOFF</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>pva://senTorr:ACN:SETEMISSIONOFF</pv_name>
+    <text>Emis OFF</text>
+    <x>510</x>
+    <y>130</y>
+    <width>110</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_4</name>
+    <pv_name>pva://senTorr:STS:CONFIG3</pv_name>
+    <x>230</x>
+    <y>40</y>
+    <width>50</width>
+    <format>4</format>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_5</name>
+    <pv_name>pva://senTorr:STS:CONFIG2</pv_name>
+    <x>170</x>
+    <y>40</y>
+    <width>50</width>
+    <format>4</format>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_6</name>
+    <pv_name>pva://senTorr:STS:CONFIG1</pv_name>
+    <x>110</x>
+    <y>40</y>
+    <width>40</width>
+    <height>19</height>
+    <format>4</format>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_7</name>
+    <text>Configuration:</text>
+    <x>1</x>
+    <y>40</y>
+    <width>89</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_7</name>
+    <pv_name>pva://senTorr:STS:CONFIG5</pv_name>
+    <x>370</x>
+    <y>40</y>
+    <width>50</width>
+    <format>4</format>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_2</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>pva://senTorr:ACN:SETPRESSURETOTORR</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>pva://senTorr:ACN:SETPRESSURETOTORR</pv_name>
+    <text>Set to Torr (needed)</text>
+    <x>470</x>
+    <y>200</y>
+    <width>150</width>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_3</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>pva://senTorr:ACN:SETPRESSURETOMBAR</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>pva://senTorr:ACN:SETPRESSURETOMBAR</pv_name>
+    <text>Set to mBar (bad idea)</text>
+    <x>470</x>
+    <y>250</y>
+    <width>150</width>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>LED</name>
+    <pv_name>pva://senTorr:STS:Emission</pv_name>
+    <x>660</x>
+    <y>90</y>
+    <width>50</width>
+    <height>49</height>
+    <off_label>OFF</off_label>
+    <off_color>
+      <color name="Grid" red="128" green="128" blue="128">
+      </color>
+    </off_color>
+    <on_label>ON</on_label>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>LED_1</name>
+    <pv_name>pva://senTorr:STS:PressureUnits</pv_name>
+    <x>660</x>
+    <y>220</y>
+    <width>50</width>
+    <height>50</height>
+    <off_label>Torr</off_label>
+    <off_color>
+      <color name="OK" red="0" green="255" blue="0">
+      </color>
+    </off_color>
+    <on_label>mBar</on_label>
+    <on_color>
+      <color name="STOP" red="255" green="0" blue="0">
+      </color>
+    </on_color>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_2</name>
+    <text>Software:</text>
+    <x>440</x>
+    <y>40</y>
+    <width>60</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_8</name>
+    <pv_name>pva://senTorr:STS:VERSIONH</pv_name>
+    <x>520</x>
+    <y>40</y>
+    <width>20</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_9</name>
+    <pv_name>pva://senTorr:STS:VERSIONL</pv_name>
+    <x>560</x>
+    <y>40</y>
+    <width>20</width>
+    <height>19</height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_5</name>
+    <text>.</text>
+    <x>550</x>
+    <y>40</y>
+    <width>10</width>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_6</name>
+    <text>r</text>
+    <x>590</x>
+    <y>40</y>
+    <width>20</width>
+  </widget>
+  <widget type="led" version="2.0.0">
+    <name>LED_2</name>
+    <pv_name>pva://senTorr:STS:ThermocoupleRate</pv_name>
+    <x>280</x>
+    <y>220</y>
+    <width>50</width>
+    <height>50</height>
+    <off_label>Slow</off_label>
+    <on_label>Fast</on_label>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_5</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>pva://senTorr:ACN:SETTHERMOCOUPLERATEFAST</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>pva://senTorr:ACN:SETTHERMOCOUPLERATEFAST</pv_name>
+    <text>Set Thermocouple Rate Fast</text>
+    <x>20</x>
+    <y>200</y>
+    <width>220</width>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>Action Button_6</name>
+    <actions>
+      <action type="write_pv">
+        <description>Write PV</description>
+        <pv_name>pva://senTorr:ACN:SETTHERMOCOUPLERATESLOW</pv_name>
+        <value>1</value>
+      </action>
+    </actions>
+    <pv_name>pva://senTorr:ACN:SETTHERMOCOUPLERATESLOW</pv_name>
+    <text>Set Thermocouple Rate Slow</text>
+    <x>20</x>
+    <y>250</y>
+    <width>220</width>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_8</name>
+    <text>Gas Correction:</text>
+    <x>250</x>
+    <y>80</y>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_10</name>
+    <pv_name>pva://senTorr:STS:GASCORRECTION</pv_name>
+    <x>380</x>
+    <y>80</y>
+    <width>80</width>
+    <precision>2</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_9</name>
+    <text>Emission current:</text>
+    <x>250</x>
+    <y>110</y>
+    <width>110</width>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_11</name>
+    <pv_name>pva://senTorr:STS:EMISSIONCURRENT</pv_name>
+    <x>380</x>
+    <y>110</y>
+    <width>80</width>
+    <precision>2</precision>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>Label_10</name>
+    <text>Sensitivity:</text>
+    <x>250</x>
+    <y>140</y>
+  </widget>
+  <widget type="textupdate" version="2.0.0">
+    <name>Text Update_13</name>
+    <pv_name>pva://senTorr:STS:SENSITIVITY</pv_name>
+    <x>380</x>
+    <y>140</y>
+    <width>80</width>
+    <precision>2</precision>
+  </widget>
+</display>

@@ -1,0 +1,8 @@
+epicsEnvSet("IOC","iocsenTorr")
+epicsEnvSet("TOP","/home/trev/EPICS/support/varian/senTorr")
+epicsEnvSet("ASYN","/home/trev/EPICS/support/asyn")
+epicsEnvSet("STREAM","/home/trev/EPICS/support/StreamDevice")
+epicsEnvSet("CALC","/home/trev/EPICS/support/calc")
+epicsEnvSet("SSCAN","/home/trev/EPICS/support/sscan")
+epicsEnvSet("SNCSEQ","/home/trev/EPICS/support/sequencer-R2-2-9")
+epicsEnvSet("EPICS_BASE","/home/trev/EPICS/base-7.0.10")

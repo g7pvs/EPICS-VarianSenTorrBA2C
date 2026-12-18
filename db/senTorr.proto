@@ -1,0 +1,123 @@
+# File senTorr.proto
+#
+# Stream Device protocol file for the Varian senTorr gauge.
+#
+# Set terminal server to 9600 Baud, 8 bits, 1 stop, no parity with no handshaking.
+#
+# The controller can be set to use RS232 or RS485 - we have tested with RS232.
+#
+# This protocol file is co-dependent on the template as it uses record names.
+#
+# Keep the filename short because it appears in EPICS record INP fields in 
+# the protocol call and can easily overflow some
+# field string length limit (approx 64 characters at present???)
+#
+# Keep the protocol names relatively short because otherwise run up against string length limit
+# for protocol calls in INP fields.
+#
+# The device always responds to a complete message - with data, status or error information.
+# If it receives characters between stop and start characters it will ignore them.
+# The device will only accept another message once it has responded to the previous one.
+#
+# All command letters must be upper case.  The device can respond with upper and lower case characters.
+#
+
+Terminator = "\r";
+
+ExtraInput = Ignore;
+
+
+#############################################
+# COMMANDS TO VIEW STATUS AND A FEW TO SET SOME PARAMETERS. (GETS AND SETS).
+#
+# Listed in order of the command numbers used by the device to avoid duplication.
+#
+# Get the model/software version info.
+# Stream device parsing seems to be greedy when it comes to string matching - a simple %s format eats all the semicolon
+# field separators in the reply from the device into the match, and matches all the fields and separators as a single string.
+# Since the field strings are not fixed width, are forced to use slightly more complicated format converter to pick out the data.
+# We get away without this in most of the other protocols because they are using numeric format converters, not string,
+# so the parser does not get confused.
+
+
+getConfig { out "#0001"; in ">%(\$1:STS:CONFIG1.VAL)2x%(\$1:STS:CONFIG2.VAL)2x%(\$1:STS:CONFIG3.VAL)2x%(\$1:STS:CONFIG4.VAL)2x%(\$1:STS:CONFIG5.VAL)2x"; }
+
+#getPressure1 { out "#0002I1"; in ">%f"; }
+getPressure1 { out "#0002I1"; in ">%s"; }
+
+getPressure2 { out "#0002T1"; in ">%f"; }
+
+getPressure3 { out "#0002T2"; in ">%f"; }
+
+getSetpointstate1 { out "#0003I1"; in ">%f"; }
+
+getSetpointstate2 { out "#0003T1"; in ">%f"; }
+
+getSetpointstate3 { out "#0003T2"; in ">%f"; }
+
+getSetpointprog1 { out "#0004I1"; in ">%f"; }
+
+getSetpointprog2 { out "#0004T1"; in ">%f"; }
+
+getSetpointprog3 { out "#0004T2"; in ">%f"; }
+
+getversion { out "#0005"; in ">%(\$1:STS:VERSIONH.VAL)2x%(\$1:STS:VERSIONL.VAL)2x"; }
+
+getRemoteInState { out "#000D"; in ">%2x"; }
+
+getunits { out "#0013"; in ">%2x"; }
+
+getkeypadlockstatus { out "#0022"; in ">%2x"; }
+
+getemissionstatus { out "#0032I1"; in ">%2x"; }
+
+getdegasstatus { out "#0042I1"; in ">%2x"; }
+
+getgascorrection { out "#0050I1"; in ">%f"; }
+
+getemissioncurrent { out "#0052I1"; in ">%f"; }
+
+getsensitivity { out "#0054I1"; in ">%f";}
+
+getsetpointpressure1 { out "#0081 "; in ">%f"; }
+
+getsetpointpressure2 { out "#0082 "; in ">%f"; }
+
+getsetpointpressure3 { out "#0083 "; in ">%f"; }
+
+getsetpointpressure4 { out "#0084 "; in ">%f"; }
+
+getsetpointhysterisis1 { out "#0091 "; in ">%f"; }
+
+getsetpointhysterisis2 { out "#0092 "; in ">%f"; }
+
+getsetpointhysterisis3 { out "#0093 "; in ">%f"; }
+
+getsetpointhysterisis4 { out "#0094 "; in ">%f"; }
+
+getthermocouplerate { out "#00A9"; in ">%2x"; }
+
+getautoonpressure { out "#00B1I1"; in ">T1%2x"; }
+
+
+# END OF GETS AND SETS.
+#############################################
+# START OF ACTIVE COMMANDS THAT CHANGE THE GAUGE STATE.
+#
+#
+setPressuretoTorr { out "#0010"; in ">"; }
+
+setPressuretomBar { out "#0011"; in ">"; }
+
+setEmissionOFF { out "#0030I1"; in ">"; }
+
+setEmissionON { out "#0031I1"; in ">"; }
+
+setthermocouplerateslow { out "#00A7"; in ">";}
+
+setthermocoupleratefast { out "#00A8"; in ">";}
+
+
+
+# END ACTIVE COMMANDS THAT CHANGE THE GAUGE STATE.
+#############################################

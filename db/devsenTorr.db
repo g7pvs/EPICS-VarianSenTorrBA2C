@@ -1,0 +1,248 @@
+#
+# Simple database and stream protocol file for senTorr commands
+#
+
+
+#
+# Short and long form of identification string
+#
+
+record(stringin, "$(P):GET:STS:CONFIG1") {
+  field(DESC, "Get Version")
+  field(DTYP, "stream")
+  field(INP,  "@senTorr.proto getConfig($(P)) $(PORT)")
+  field(PINI, "YES")          #ADDED FOR TESTS
+  field(FLNK, "$(P):FAN:STS:CONFIG1.PROC PP MS")
+  field(SCAN, "Passive")
+}
+
+
+#
+# CONIG status
+# card ID codes (from manual) are:
+# 20 = BA configured for Broad-range gauges
+# 30 = BA configured for standards Bayard-Alpert gauges
+# 38 = Cold cathode
+# 40 = Thermocouple board
+# 50 = Setpoint
+# FE = Empty slot
+#
+# BA2C unit with BA configured for standard Bayard-Alpert gauges,
+# two thermocouple sensors and Degas Option returns:
+# 3040FE70FE
+# this suggests 70 = Degas Option and 40 = pair of thermocouple sensors
+#
+#
+
+# Fans out the processing for all the records handling reply from
+# get version model command.
+record(fanout, "$(P):FAN:STS:CONFIG1") {
+  field(DESC, "Config info fanout")
+  field(SCAN, "Passive")
+  field(LNK1, "$(P):STS:CONFIG1 PP MS")
+  field(LNK2, "$(P):STS:CONFIG2 PP MS")
+  field(LNK3, "$(P):STS:CONFIG3 PP MS")
+  field(LNK4, "$(P):STS:CONFIG4 PP MS")
+  field(LNK5, "$(P):STS:CONFIG5 PP MS")
+}
+
+record(ai, "$(P):STS:CONFIG1") {
+  field(DESC, "Config Word 1.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+record(ai, "$(P):STS:CONFIG2") {
+  field(DESC, "Config Word 2.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+record(ai, "$(P):STS:CONFIG3") {
+  field(DESC, "Config Word 3.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+record(ai, "$(P):STS:CONFIG4") {
+  field(DESC, "Config Word 4.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+record(ai, "$(P):STS:CONFIG5") {
+  field(DESC, "Config Word 5.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+
+record(stringin, "$(P):GET:STS:SOFTWARE") {
+  field(DESC, "Get Software Version")
+  field(DTYP, "stream")
+  field(INP,  "@senTorr.proto getversion($(P)) $(PORT)")
+  field(PINI, "YES")          #ADDED FOR TESTS
+  field(FLNK, "$(P):FAN:STS:SOFTWARE.PROC PP MS")
+  field(SCAN, "Passive")
+}
+
+
+# Fans out the processing for all the records handling reply from
+# get version model command.
+record(fanout, "$(P):FAN:STS:SOFTWARE") {
+  field(DESC, "Config info fanout")
+  field(SCAN, "Passive")
+  field(LNK1, "$(P):STS:VERSIONH PP MS")
+  field(LNK2, "$(P):STS:VERSIONL PP MS")
+}
+
+record(ai, "$(P):STS:VERSIONH") {
+  field(DESC, "Version Word 1.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+record(ai, "$(P):STS:VERSIONL") {
+  field(DESC, "Version Word 2.")
+  field(DTYP, "Soft Channel")
+  field(SCAN, "Passive")
+}
+
+
+record(stringin, "$(P):STS:Pressure1")
+{
+    field(DESC, "Get pressure 1")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getPressure1($(P)) $(PORT) $(A)")
+    field(SCAN, ".1 second")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P):STS:Pressure2")
+{
+    field(DESC, "Get pressure 2")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getPressure2($(P)) $(PORT) $(A)")
+    field(SCAN, "1 second")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P):STS:Pressure3")
+{
+    field(DESC, "Get pressure 3")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getPressure3($(P)) $(PORT) $(A)")
+    field(SCAN, "1 second")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P):STS:PressureUnits")
+{
+    field(DESC, "Get pressure Units")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getunits($(P)) $(PORT) $(A)")
+    field(SCAN, "10 second")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P):STS:Emission")
+{
+    field(DESC, "Get Emission Status")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getemissionstatus($(P)) $(PORT) $(A)")
+    field(SCAN, "10 second")
+    field(PINI, "YES")
+}
+
+record(bi, "$(P):STS:ThermocoupleRate")
+{
+    field(DESC, "Get Thermocouple Rate")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getthermocouplerate($(P)) $(PORT) $(A)")
+    field(SCAN, "10 second")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P):STS:GASCORRECTION")
+{
+    field(DESC, "Get gas correction")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getgascorrection($(P)) $(PORT) $(A)")
+    field(SCAN, "Passive")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P):STS:EMISSIONCURRENT")
+{
+    field(DESC, "Get Emission current")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getemissioncurrent($(P)) $(PORT) $(A)")
+    field(SCAN, "Passive")
+    field(EGU,  "mA")
+    field(PINI, "YES")
+}
+
+record(ai, "$(P):STS:SENSITIVITY")
+{
+    field(DESC, "Get Sensitivity")
+    field(DTYP, "stream")
+    field(INP,  "@senTorr.proto getsensitivity($(P)) $(PORT) $(A)")
+    field(SCAN, "Passive")
+    field(PINI, "YES")
+}
+
+############################################################################
+###############################set parameters###############################
+############################################################################
+
+
+record(bo, "$(P):ACN:SETPRESSURETOTORR")
+{
+  field(DESC, "Set pressure to Torr")
+  field(DTYP, "stream")
+  field(SCAN, "Passive")
+  field(VAL, "1")
+  field(OUT, "@senTorr.proto setPressuretoTorr($(P)) $(PORT)")
+}
+
+record(bo, "$(P):ACN:SETPRESSURETOMBAR")
+{
+  field(DESC, "Set pressure to mBar")
+  field(DTYP, "stream")
+  field(SCAN, "Passive")
+  field(VAL, "1")
+  field(OUT, "@senTorr.proto setPressuretomBar($(P)) $(PORT)")
+}
+
+record(bo, "$(P):ACN:SETEMISSIONOFF"){
+  field(DESC, "Set Emission to off")
+  field(DTYP, "stream")
+  field(SCAN, "Passive")
+  field(VAL, "1")
+  field(OUT, "@senTorr.proto setEmissionOFF($(P)) $(PORT)")
+}
+
+record(bo, "$(P):ACN:SETEMISSIONON"){
+  field(DESC, "Set Emission to on")
+  field(DTYP, "stream")
+  field(SCAN, "Passive")
+  field(VAL, "1")
+  field(OUT, "@senTorr.proto setEmissionON($(P)) $(PORT)")
+}
+
+record(bo, "$(P):ACN:SETTHERMOCOUPLERATESLOW"){
+  field(DESC, "Set Thermocouple Rate Slow")
+  field(DTYP, "stream")
+  field(SCAN, "Passive")
+  field(VAL, "1")
+  field(OUT, "@senTorr.proto setthermocouplerateslow($(P)) $(PORT)")
+}
+
+record(bo, "$(P):ACN:SETTHERMOCOUPLERATEFAST"){
+  field(DESC, "Set Thermocouple Rate Fast")
+  field(DTYP, "stream")
+  field(SCAN, "Passive")
+  field(VAL, "1")
+  field(OUT, "@senTorr.proto setthermocoupleratefast($(P)) $(PORT)")
+}
+

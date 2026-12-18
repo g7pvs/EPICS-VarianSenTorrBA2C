@@ -1,0 +1,8 @@
+Tested with EPICS base-7.0.10 over RS322 against Varian senTorr BA2C L91203030100 (with R232 added) reporting:
+
+Configuration: 0x30, 0x40, 0xFE, 0x70, 0xFE
+Firmware: 3.3r
+
+Due to a firmware bug in the Varian senTorr BA2C the units needs to be set to Torr, otherwise an 'A' sometimes replaces the least significant digit of readings,
+for example when set to mBar the following were received: 1.09AE-06, 1.11AE-06 and 1.12AE-06, the frequency of these errors increases with increases in the polling rate (almost continuous errors with a polling rate of 0.1 Seconds).
+No errors occurred with the units set to Torr.
